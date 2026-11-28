@@ -15,14 +15,6 @@
     window.setTimeout(() => body.classList.add('loaded'), 60);
   });
 
-  // A supplied logo is optional during development. Hide the native broken-image
-  // fallback until the actual /assets/aeropex-logo.png file is provided.
-  document.querySelectorAll('.brand img, .footer-brand img').forEach((logo) => {
-    function hideMissingLogo() { logo.classList.add('is-missing'); }
-    logo.addEventListener('error', hideMissingLogo);
-    if (logo.complete && logo.naturalWidth === 0) hideMissingLogo();
-  });
-
   function updateScrollUI() {
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;
     const progressValue = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
